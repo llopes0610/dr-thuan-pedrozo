@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: path,
       type: "website",
       locale: "pt_BR",
-      images: [{ url: "/images/dr-thauan.jpg", width: 694, height: 981, alt: site.name }],
+      siteName: site.name,
     },
   };
 }

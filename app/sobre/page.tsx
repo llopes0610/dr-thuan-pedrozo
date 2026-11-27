@@ -8,11 +8,19 @@ import FinalCta from "@/components/sections/FinalCta";
 import WhatsAppButton from "@/components/whatsapp/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Sobre o Dr. Thauan Pedrozo | Advogado Criminalista",
+  title: "Sobre o advogado",
   description:
     "Conheça o Dr. Thauan Pedrozo (OAB/SP 396.342), advogado criminalista formado pela Universidade Santa Cecília, pós-graduado em Direito Processual Penal, com atuação na Baixada Santista.",
   alternates: { canonical: "/sobre" },
-  openGraph: { type: "profile", url: "/sobre", images: ["/images/dr-thauan-about.jpg"] },
+  openGraph: {
+    type: "profile",
+    url: "/sobre",
+    locale: "pt_BR",
+    siteName: "Dr. Thauan Pedrozo",
+    title: "Sobre o Dr. Thauan Pedrozo | Advogado Criminalista",
+    description:
+      "Advogado criminalista (OAB/SP 396.342) formado pela Universidade Santa Cecília, pós-graduado em Direito Processual Penal.",
+  },
 };
 
 const timeline = [

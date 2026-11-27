@@ -50,13 +50,11 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: defaultTitle,
     description: defaultDescription,
-    images: [{ url: "/images/dr-thauan.jpg", width: 694, height: 981, alt: `${site.name}, ${site.title}` }],
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
     description: defaultDescription,
-    images: ["/images/dr-thauan.jpg"],
   },
   robots: {
     index: true,

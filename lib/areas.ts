@@ -15,6 +15,8 @@ export type Area = {
   seoTitle: string;
   seoDescription: string;
   h1: string;
+  /** Frase curta da imagem de compartilhamento (padrão: h1). */
+  ogTitle?: string;
   intro: string;
   services: Service[];
   faqs: Faq[];
@@ -76,6 +78,7 @@ export const areas: Area[] = [
     seoDescription:
       "Advogado criminalista em Praia Grande, Santos e região. Flagrante, audiência de custódia, habeas corpus, inquérito e defesa em processo penal. Atendimento pelo WhatsApp.",
     h1: "Advogado criminalista em Praia Grande e na Baixada Santista",
+    ogTitle: "Flagrante, custódia, habeas corpus e defesa criminal",
     intro:
       "Em um caso criminal, as primeiras horas fazem diferença. A atuação começa no atendimento da prisão em flagrante e segue por todas as fases do processo, com estratégia definida a partir da prova e comunicação clara com o cliente e a família.",
     services: criminalServices,

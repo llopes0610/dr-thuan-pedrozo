@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   description:
     "Fale com o Dr. Thauan Pedrozo, advogado criminalista em Praia Grande e Baixada Santista. Atendimento pelo WhatsApp para flagrante, custódia, inquérito e demais casos.",
   alternates: { canonical: "/contato" },
+  openGraph: {
+    type: "website",
+    url: "/contato",
+    locale: "pt_BR",
+    siteName: "Dr. Thauan Pedrozo",
+    title: "Fale com o Dr. Thauan Pedrozo | Advogado Criminalista",
+    description: "Atendimento pelo WhatsApp para flagrante, custódia, inquérito e demais casos na Baixada Santista.",
+  },
 };
 
 type Props = { searchParams: Promise<{ ok?: string }> };
