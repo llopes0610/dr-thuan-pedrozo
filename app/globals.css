@@ -1,47 +1,104 @@
 @import "../src/styles/tokens.css";
 
-/* ==============================
-   Global Base Styles (Luxury UI)
-   ============================== */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Base reset + luxury background + text color */
-body {
-  background-color: var(--color-grafite);
-  color: var(--color-text);
-  font-size: var(--font-size-body);
-  line-height: 1.6;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-grafite);
+    color: var(--color-text);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: rgba(201, 165, 90, 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
-/* Improve smoothing for luxury typography */
-html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer components {
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-6 bg-gold;
+  }
+
+  .h-section {
+    @apply mt-3 text-3xl text-text md:text-[2.75rem];
+  }
+
+  .lead {
+    @apply mt-4 max-w-2xl text-base text-text-muted md:text-lg;
+  }
+
+  .card {
+    @apply rounded-card border border-line bg-grafite-light p-6 transition duration-300;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-gold;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-center leading-tight text-[15px] font-semibold transition duration-200 active:scale-[.98];
+  }
+
+  .btn-whats {
+    @apply btn bg-whats text-[#06210f] shadow-[0_10px_30px_-10px_rgba(37,211,102,.7)] hover:bg-whats-dark;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold text-ink hover:bg-gold-soft;
+  }
+
+  .btn-outline {
+    @apply btn border border-gold/50 text-gold-soft hover:border-gold hover:bg-gold/10;
+  }
+
+  .field {
+    @apply w-full rounded-medium border border-line bg-grafite px-4 py-3 text-base text-text placeholder:text-text-muted/70 focus:border-gold/60 focus:outline-none focus:ring-2 focus:ring-gold/20;
+  }
 }
 
-/* Container padding adjustments for luxury spacing */
-.container {
-  @apply px-4 md:px-6 lg:px-10;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
-
-/* Luxury text token classes */
-.text-text {
-  color: var(--color-text);
-}
-
-.text-text-muted {
-  color: var(--color-text-muted);
-}
-
-.text-text\/80 {
-  color: rgba(229, 229, 229, 0.8);
-}
-
-
-
-
-

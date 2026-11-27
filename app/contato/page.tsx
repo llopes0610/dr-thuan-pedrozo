@@ -1,100 +1,90 @@
-
-
-import { Metadata } from "next";
-import Link from "next/link";
+import type { Metadata } from "next";
+import { Instagram, Mail, MapPin } from "lucide-react";
+import { formattedPhone, site, whatsLink } from "@/lib/site";
+import PageHeader from "@/components/layout/PageHeader";
+import ContactForm from "@/components/forms/ContactForm";
+import WhatsAppIcon from "@/components/whatsapp/WhatsAppIcon";
 
 export const metadata: Metadata = {
-  title: "Contato — Dr. Thauan Pedrozo | Advogado Criminalista",
+  title: "Contato | Advogado Criminalista em Praia Grande",
   description:
-    "Atendimento imediato em casos criminais. Flagrante, custódia, inquérito policial, defesa técnica urgente no Litoral de SP.",
+    "Fale com o Dr. Thauan Pedrozo, advogado criminalista em Praia Grande e Baixada Santista. Atendimento pelo WhatsApp para flagrante, custódia, inquérito e demais casos.",
+  alternates: { canonical: "/contato" },
 };
 
-export default function ContatoPage() {
+type Props = { searchParams: Promise<{ ok?: string }> };
+
+export default async function ContatoPage({ searchParams }: Props) {
+  const { ok } = await searchParams;
+  const phone = formattedPhone();
+
+  const channels = [
+    {
+      icon: <WhatsAppIcon className="h-5 w-5 text-whats" />,
+      label: "WhatsApp",
+      value: phone || "Toque para conversar",
+      href: whatsLink(),
+      external: true,
+    },
+    { icon: <Mail className="h-5 w-5 text-gold" />, label: "E-mail", value: site.email, href: `mailto:${site.email}` },
+    {
+      icon: <Instagram className="h-5 w-5 text-gold" />,
+      label: "Instagram",
+      value: site.instagramHandle,
+      href: site.instagram,
+      external: true,
+    },
+    { icon: <MapPin className="h-5 w-5 text-gold" />, label: "Atendimento", value: `${site.region} e online` },
+  ];
+
   return (
-    <section className="container py-20">
-      <h1 className="font-serif text-4xl mb-6">
-        Atendimento Criminal Imediato
-      </h1>
+    <>
+      <PageHeader
+        eyebrow="Contato"
+        title="Fale com o advogado"
+        intro="Em casos criminais, o tempo é determinante. O caminho mais rápido é o WhatsApp; se preferir, use o formulário. Todas as informações são tratadas com sigilo."
+        crumbs={[
+          { name: "Início", path: "/" },
+          { name: "Contato", path: "/contato" },
+        ]}
+      />
 
-      <p className="text-text/80 max-w-2xl mb-8">
-        Se você ou alguém próximo está passando por uma situação criminal,
-        o tempo é um fator determinante. Entre em contato agora mesmo
-        para orientação jurídica estratégica e sigilosa.
-      </p>
+      <section className="section pt-0">
+        <div className="container grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
+          <ul className="grid content-start gap-3">
+            {channels.map((c) => {
+              const inner = (
+                <>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-grafite">
+                    {c.icon}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs uppercase tracking-[0.14em] text-text-muted">{c.label}</span>
+                    <span className="block break-words text-text">{c.value}</span>
+                  </span>
+                </>
+              );
+              return (
+                <li key={c.label}>
+                  {c.href ? (
+                    <a
+                      href={c.href}
+                      {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="card card-hover flex items-center gap-4 p-4"
+                    >
+                      {inner}
+                    </a>
+                  ) : (
+                    <div className="card flex items-center gap-4 p-4">{inner}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
 
-      {/* Formulário básico */}
-      <form
-        action="https://formsubmit.co/contato@thauanpedrozo.adv.br"
-        method="POST"
-        accept-charset="UTF-8"
-        className="grid gap-4 max-w-xl"
-      >
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_autoresponse" value="Recebemos sua solicitação. Retorno imediato se for urgente." />
-        <input type="hidden" name="_next" value="https://thauanpedrozo.adv.br/contato?ok=true" />
-        <input type="hidden" name="_subject" value="Novo caso criminal — Site Dr. Thuan Pedrozo" />
-        <input type="hidden" name="_replyto" />
-
-        <input
-          type="text"
-          name="nome"
-          required
-          placeholder="Seu nome"
-          className="bg-grafite-light border border-gold/20 p-3 rounded"
-        />
-
-        <input
-          type="tel"
-          name="telefone"
-          required
-          placeholder="Telefone / WhatsApp"
-          className="bg-grafite-light border border-gold/20 p-3 rounded"
-        />
-
-        <select
-          name="urgencia"
-          required
-          className="bg-grafite-light border border-gold/20 p-3 rounded"
-        >
-          <option value="">Situação atual</option>
-          <option>Flagrante</option>
-          <option>Audiência de custódia</option>
-          <option>Investigação / Inquérito</option>
-          <option>Medidas Protetivas</option>
-          <option>Outros</option>
-        </select>
-
-        <textarea
-          name="mensagem"
-          placeholder="Explique brevemente o caso (opcional)"
-          rows={4}
-          className="bg-grafite-light border border-gold/20 p-3 rounded"
-        />
-
-        <button
-          type="submit"
-          className="btn btn-gold mt-4 py-3"
-        >
-          Enviar Solicitação
-        </button>
-      </form>
-
-
-      {/* CTA WhatsApp */}
-      <a
-        href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_PHONE}?text=Olá, preciso de atendimento jurídico criminal com urgência.`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn btn-gold"
-      >
-        Falar Agora via WhatsApp →
-      </a>
-
-
-      <p className="text-xs text-text/50 mt-4">
-        Sigilo e confidencialidade garantidos.
-      </p>
-    </section>
+          <ContactForm sent={ok === "1" || ok === "true"} />
+        </div>
+      </section>
+    </>
   );
 }

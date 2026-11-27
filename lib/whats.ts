@@ -1,5 +1,6 @@
+import { whatsLink } from "./site";
+
+/** Mantido por compatibilidade com /api/ai. */
 export function buildWhatsAppLink(text: string) {
-  const phone = process.env.WHATSAPP_PHONE || ''
-  const msg = encodeURIComponent(text)
-  return `https://wa.me/${phone}?text=${msg}`
+  return whatsLink(text);
 }
